@@ -2,8 +2,8 @@
 
 跨平台 Telegram 媒体高速下载与归档桌面客户端（支持 Windows & macOS）。
 
-- **官方网站**：[https://leemus.github.io/tg-media-downloader/](https://leemus.github.io/tg-media-downloader/)
-- **最新版本下载**：[GitHub Releases](https://github.com/Leemus/tg-media-downloader/releases/latest)
+- **官方网站**：[https://leemuss.github.io/tg-media-downloader/](https://leemuss.github.io/tg-media-downloader/)
+- **最新版本下载**：[GitHub Releases](https://github.com/Leemuss/tg-media-downloader/releases/latest)
 
 ## 核心特性
 
