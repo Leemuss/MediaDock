@@ -2,11 +2,11 @@
   "latestVersion": "1.5.1",
   "minSupportedVersion": "1.4.0",
   "forceUpdate": false,
-  "releaseNotes": "v1.5.1 更新：\n- 修复「邀请有礼 · 各得10次」页签无法切换的问题\n- 新增「云账号」邮箱验证码注册与登录，支持跨设备同步专属邀请码与赠次额度\n- 已绑定官方发卡店铺直达链接（wzyp.cn）并支持 macOS 客户端发布",
+  "releaseNotes": "v1.5.1 更新：\n- 修复「邀请有礼 · 各得10次」页签无法切换的问题\n- 新增「云账号」邮箱验证码注册与登录，支持跨设备同步专属邀请码与赠次额度\n- 全新亲民次数包上线：¥2.9单次 / ¥9.9 10次 / ¥19 20次 / ¥39 50次 / ¥59 24小时日卡\n- 同步发布 Windows 与 macOS（Apple Silicon & Intel）全平台安装包",
   "downloads": {
     "winSetup": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-Setup-1.5.1.exe",
     "winPortable": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-Portable-1.5.1.exe",
-    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/latest",
+    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-1.5.1-mac-arm64.dmg",
     "releasePage": "https://github.com/Leemuss/tg-media-downloader/releases/latest"
   },
   "shopUrl": "https://wzyp.cn/shop/IVL6X6AN",
@@ -14,15 +14,15 @@
   "supportContact": "",
   "announcement": {
     "enabled": true,
-    "id": "v151-email-account-launch",
-    "text": "邀请好友首单满 ¥19，双方各得 10 次受限下载额度（永不过期）",
+    "id": "v151-new-pricing-launch",
+    "text": "邀请好友首单满 ¥9.9（10次包起），双方各得 10 次受限下载额度（永不过期）",
     "actionLabel": "邀请各得10次",
     "actionType": "open_referral"
   },
   "referral": {
     "enabled": true,
     "rewardQuota": 10,
-    "minOrderAmount": 19,
-    "ruleText": "好友绑定你的邀请码并首单实付满 ¥19（10次/30次/80次/24小时日卡，不含 ¥2.9 单次试用），双方各自动获赠 10 次受限下载额度（永不过期）。"
+    "minOrderAmount": 9.9,
+    "ruleText": "好友绑定你的邀请码并首单实付满 ¥9.9（10次/20次/50次包或24小时日卡，不含 ¥2.9 单次试用），双方各自动获赠 10 次受限下载额度（永不过期）。"
   }
 }
