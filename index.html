@@ -452,6 +452,64 @@
       font-weight: 700;
       margin-right: 9px;
     }
+    .sku-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0 4px;
+    }
+    .sku-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .sku-pill:hover {
+      border-color: rgba(0, 113, 227, 0.45);
+      background: var(--surface);
+    }
+    .sku-pill.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 1px var(--blue);
+    }
+    .sku-pill-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sku-pill-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .sku-pill-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sku-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+    }
 
     /* Download Cards */
     .dl-grid {
@@ -706,14 +764,13 @@
   <section class="section" id="pricing">
     <div class="section-head">
       <h2>透明定价，按需选择</h2>
-      <p>普通群组永久免费。如需备份受限保护频道，可按周期、按次数或永久买断灵活激活，24 小时自动发卡。</p>
+      <p>普通群组永久免费。如需备份受限保护频道，可先 ¥2.9 单次试用，或按次/按周期灵活选购，24 小时自动发卡。</p>
     </div>
 
     <div class="pricing-switch">
       <div class="segmented" id="planSwitcher">
-        <button class="active" data-plan="sub">周期卡（周卡 / 月卡 / 季卡）</button>
-        <button data-plan="quota">按次次数包（永不过期）</button>
-        <button data-plan="lifetime">永久买断版</button>
+        <button class="active" data-plan="sub">周期畅享卡（不限次数）</button>
+        <button data-plan="quota">单次试用 &amp; 10次包（永不过期）</button>
       </div>
     </div>
 
@@ -733,9 +790,10 @@
       </div>
 
       <div class="price-card featured">
-        <span class="badge badge-blue" style="align-self:flex-start;" id="proBadge">Pro 周期卡 · 热门</span>
-        <div class="price-num" id="proPrice">¥19.9 <span>/ 30 天（周卡 ¥9.9 · 季卡 ¥49）</span></div>
+        <span class="badge badge-blue" style="align-self:flex-start;" id="proBadge">Pro 周期畅享卡 · 有效期内不限次</span>
+        <div class="price-num" id="proPrice">¥89 <span>/ 15 天（不限下载次数）</span></div>
         <p style="font-size:14px;color:var(--text-secondary);" id="proDesc">适合高频备份受限保护频道媒体文件的进阶用户，有效期内不限次数</p>
+        <div class="sku-grid" id="skuGrid"></div>
         <ul class="check-list" id="proList">
           <li>包含 Free 免费版全部功能</li>
           <li>解锁「禁止保存」受限保护群组原画备份</li>
@@ -787,7 +845,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>2. 免费版和 Pro 有什么区别？</span><span>＋</span></button>
-        <div class="faq-a">所有普通公开频道与普通私密群组的媒体浏览、多线程高速下载和整组相册打包均永久免费。仅当目标群组开启了「禁止保存内容」保护时，需要激活 Pro 卡密（周卡/月卡/季卡/次数包/永久卡）解锁备份权限。</div>
+        <div class="faq-a">所有普通公开频道与普通私密群组的媒体浏览、多线程高速下载和整组相册打包均永久免费。仅当目标群组开启了「禁止保存内容」保护时，需要激活 Pro 卡密解锁备份权限——新用户可先 ¥2.9 单次试用，或选购 10次包（¥19）及 3天（¥39）/ 7天（¥59）/ 15天（¥89）/ 30天（¥129）周期畅享卡。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>3. 购买卡密后如何激活使用？</span><span>＋</span></button>
@@ -831,56 +889,86 @@
       });
     });
 
-    // Pricing switcher
+    // Pricing switcher & SKU selector
     const plans = {
       sub: {
-        badge: 'Pro 周期卡 · 热门',
-        price: '¥19.9 <span>/ 30 天（周卡 ¥9.9 · 季卡 ¥49）</span>',
-        desc: '适合高频备份受限保护频道媒体文件的进阶用户，有效期内不限次数',
+        badge: 'Pro 周期畅享卡 · 有效期内不限次',
+        desc: '适合批量备份受限保护频道媒体文件的用户，有效期内不限次数与文件体积',
+        defaultSku: 2,
+        skus: [
+          { title: '3天畅享卡', sub: '短期集中备份', price: '¥39', unit: '/ 3 天不限次' },
+          { title: '7天周卡', sub: '折合 ¥8.4 / 天', price: '¥59', unit: '/ 7 天不限次' },
+          { title: '15天半月卡', sub: '折合 ¥5.9 / 天', price: '¥89', unit: '/ 15 天不限次', tag: '推荐' },
+          { title: '30天月卡', sub: '折合 ¥4.3 / 天', price: '¥129', unit: '/ 30 天不限次', tag: '最划算' }
+        ],
         items: [
           '包含 Free 免费版全部功能',
           '解锁「禁止保存」受限保护群组原画备份',
-          '有效期内不限下载次数与文件体积',
+          '有效期内不限下载次数与单个文件体积',
           '无需注册账号，24 小时自助下单自动发卡',
           '软件内粘贴卡密 1 秒离线加密激活'
         ]
       },
       quota: {
-        badge: 'Pro 按次次数包 · 永不过期',
-        price: '¥9.9 <span>/ 50 次（200次 ¥29）</span>',
-        desc: '适合偶尔备份大视频的轻量用户，不用不扣次，精准计费',
+        badge: 'Pro 按次试用 & 次数包 · 永不过期',
+        desc: '新用户先 ¥2.9 单次实测效果，或购 10 次包按需扣减，不用不扣次',
+        defaultSku: 0,
+        skus: [
+          { title: '单次试用卡', sub: '新客零门槛实测', price: '¥2.9', unit: '/ 1 次受限下载', tag: '体验' },
+          { title: '10次轻享包', sub: '折合 ¥1.9 / 次', price: '¥19', unit: '/ 10 次永不过期', tag: '省34%' }
+        ],
         items: [
           '包含 Free 免费版全部功能（普通群永远不扣次）',
           '仅备份受限保护媒体时按文件数精准扣减 1 次',
           '次数永久有效不过期，用完随时补充新卡密',
-          '支持批量相册与大体积原画视频满速下载',
+          '支持大体积原画视频与相册满速分片下载',
           '软件内粘贴卡密 1 秒离线加密激活'
-        ]
-      },
-      lifetime: {
-        badge: 'Pro 永久买断版 · 一次付费',
-        price: '¥99 <span>/ 永久有效</span>',
-        desc: '适合长期重度资料归档用户，一次激活终身不限次使用',
-        items: [
-          '包含 Free 免费版全部功能',
-          '永久解锁「禁止保存」受限保护群组原画备份',
-          '终身不限下载次数、不限文件大小与时长',
-          'Ed25519 本地离线签名认证，无惧断网',
-          '免费享受 v1.x 全系列新版本升级'
         ]
       }
     };
+
+    let currentPlanKey = 'sub';
+    let currentSkuIdx = plans.sub.defaultSku;
+
+    function renderPricing() {
+      const p = plans[currentPlanKey];
+      const sku = p.skus[currentSkuIdx] || p.skus[0];
+      document.getElementById('proBadge').textContent = p.badge;
+      document.getElementById('proPrice').innerHTML = `${sku.price} <span>${sku.unit}</span>`;
+      document.getElementById('proDesc').textContent = p.desc;
+      document.getElementById('proCta').textContent = `立即获取「${sku.title}」(${sku.price})`;
+      document.getElementById('proList').innerHTML = p.items.map(i => `<li>${i}</li>`).join('');
+
+      const grid = document.getElementById('skuGrid');
+      grid.innerHTML = p.skus.map((s, idx) => `
+        <button type="button" class="sku-pill ${idx === currentSkuIdx ? 'active' : ''}" data-sku="${idx}">
+          <div>
+            <div class="sku-pill-title">${s.title}${s.tag ? `<span class="sku-tag">${s.tag}</span>` : ''}</div>
+            <div class="sku-pill-sub">${s.sub}</div>
+          </div>
+          <div class="sku-pill-price">${s.price}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.sku-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSkuIdx = Number(btn.dataset.sku);
+          renderPricing();
+        });
+      });
+    }
+
     document.querySelectorAll('#planSwitcher button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#planSwitcher button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const p = plans[btn.dataset.plan];
-        document.getElementById('proBadge').textContent = p.badge;
-        document.getElementById('proPrice').innerHTML = p.price;
-        document.getElementById('proDesc').textContent = p.desc;
-        document.getElementById('proList').innerHTML = p.items.map(i => `<li>${i}</li>`).join('');
+        currentPlanKey = btn.dataset.plan;
+        currentSkuIdx = plans[currentPlanKey].defaultSku;
+        renderPricing();
       });
     });
+
+    renderPricing();
 
     // FAQ accordion
     document.querySelectorAll('.faq-q').forEach(q => {
