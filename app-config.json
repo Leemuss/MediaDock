@@ -1,12 +1,12 @@
 {
-  "latestVersion": "1.5.1",
+  "latestVersion": "1.5.2",
   "minSupportedVersion": "1.4.0",
   "forceUpdate": false,
-  "releaseNotes": "v1.5.1 更新：\n- 修复「邀请有礼 · 各得10次」页签无法切换的问题\n- 新增「云账号」邮箱验证码注册与登录，支持跨设备同步专属邀请码与赠次额度\n- 全新亲民次数包上线：¥2.9单次 / ¥9.9 10次 / ¥19 20次 / ¥39 50次 / ¥59 24小时日卡\n- 同步发布 Windows 与 macOS（Apple Silicon & Intel）全平台安装包",
+  "releaseNotes": "v1.5.2 更新：\n- 新增单实例防多开保护，重复启动自动唤起并聚焦已有窗口\n- 新增系统托盘常驻：点击最小化或关闭自动收起至托盘隐藏图标，支持托盘右键恢复与退出\n- 侧边栏左下角新增「退出程序」按钮，支持 Ctrl+Q / ⌘Q 一键完全退出\n- 同步发布 Windows 与 macOS（Apple Silicon & Intel）全平台安装包",
   "downloads": {
-    "winSetup": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-Setup-1.5.1.exe",
-    "winPortable": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-Portable-1.5.1.exe",
-    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.1/TG-Media-Downloader-1.5.1-mac-arm64.dmg",
+    "winSetup": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.2/TG-Media-Downloader-Setup-1.5.2.exe",
+    "winPortable": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.2/TG-Media-Downloader-Portable-1.5.2.exe",
+    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/download/v1.5.2/TG-Media-Downloader-1.5.2-mac-arm64.dmg",
     "releasePage": "https://github.com/Leemuss/tg-media-downloader/releases/latest"
   },
   "shopUrl": "https://wzyp.cn/shop/IVL6X6AN",
