@@ -723,8 +723,8 @@
               </div>
               <div class="mock-row">
                 <div>
-                  <div class="mock-row-title">单次试用 / 10次包 / 周期畅享卡</div>
-                  <div class="mock-row-sub">多种规格随心选：¥2.9 单次试用 · ¥19 10次包 · 3天 / 7天 / 15天 / 30天畅享卡</div>
+                  <div class="mock-row-title">按次次数包（永不过期） / 24小时极速日卡</div>
+                  <div class="mock-row-sub">多种规格随心选：¥2.9 单次试用 · ¥19 10次 · ¥49 30次 · ¥109 80次 · ¥59 日卡</div>
                 </div>
                 <span class="badge badge-blue">自动发卡</span>
               </div>
@@ -763,14 +763,14 @@
 
   <section class="section" id="pricing">
     <div class="section-head">
-      <h2>透明定价，按需选择</h2>
-      <p>普通群组永久免费。如需备份受限保护频道，可先 ¥2.9 单次试用，或按次/按周期灵活选购，24 小时自动发卡。</p>
+      <h2>按需计费，用多少买多少</h2>
+      <p>普通群组永久免费。受限保护频道支持 ¥2.9 单次先试后买，次数包永不过期不浪费，也提供 24 小时极速日卡应对临时大批量备份。</p>
     </div>
 
     <div class="pricing-switch">
       <div class="segmented" id="planSwitcher">
-        <button class="active" data-plan="sub">周期畅享卡（不限次数）</button>
-        <button data-plan="quota">单次试用 &amp; 10次包（永不过期）</button>
+        <button class="active" data-plan="quota">按次次数包（永不过期 · 主推）</button>
+        <button data-plan="day">24小时极速日卡（临时救急）</button>
       </div>
     </div>
 
@@ -790,16 +790,16 @@
       </div>
 
       <div class="price-card featured">
-        <span class="badge badge-blue" style="align-self:flex-start;" id="proBadge">Pro 周期畅享卡 · 有效期内不限次</span>
-        <div class="price-num" id="proPrice">¥89 <span>/ 15 天（不限下载次数）</span></div>
-        <p style="font-size:14px;color:var(--text-secondary);" id="proDesc">适合高频备份受限保护频道媒体文件的进阶用户，有效期内不限次数</p>
+        <span class="badge badge-blue" style="align-self:flex-start;" id="proBadge">Pro 按次次数包 · 永不过期</span>
+        <div class="price-num" id="proPrice">¥49 <span>/ 30 次（折合 ¥1.63/次）</span></div>
+        <p style="font-size:14px;color:var(--text-secondary);" id="proDesc">无需绑长订阅，不用不扣次，支持 ¥2.9 单次先试后买，用完随时按需补充</p>
         <div class="sku-grid" id="skuGrid"></div>
         <ul class="check-list" id="proList">
-          <li>包含 Free 免费版全部功能</li>
-          <li>解锁「禁止保存」受限保护群组原画备份</li>
-          <li>有效期内不限下载次数与文件体积</li>
-          <li>无需注册账号，24 小时自助下单自动发卡</li>
-          <li>软件内粘贴卡密 1 秒离线加密激活</li>
+          <li>包含 Free 免费版全部功能（普通群永远不扣次）</li>
+          <li>仅备份受限保护媒体时按文件数精准扣减 1 次</li>
+          <li>次数永久有效不过期，用完随时补充新卡密</li>
+          <li>支持大体积原画视频与相册满速分片下载</li>
+          <li>无需注册账号，软件内粘贴卡密 1 秒激活</li>
         </ul>
         <a href="https://wzyp.cn/" target="_blank" rel="noopener" class="btn btn-primary js-shop-link" id="proCta">立即获取 Pro 卡密</a>
       </div>
@@ -845,7 +845,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>2. 免费版和 Pro 有什么区别？</span><span>＋</span></button>
-        <div class="faq-a">所有普通公开频道与普通私密群组的媒体浏览、多线程高速下载和整组相册打包均永久免费。仅当目标群组开启了「禁止保存内容」保护时，需要激活 Pro 卡密解锁备份权限——新用户可先 ¥2.9 单次试用，或选购 10次包（¥19）及 3天（¥39）/ 7天（¥59）/ 15天（¥89）/ 30天（¥129）周期畅享卡。</div>
+        <div class="faq-a">所有普通公开频道与普通私密群组的媒体浏览、多线程高速下载和整组相册打包均永久免费。仅当目标群组开启了「禁止保存内容」保护时，需要激活 Pro 卡密解锁备份权限——新用户可先 ¥2.9 单次试用，或选购永不过期的 10次（¥19）/ 30次（¥49）/ 80次（¥109）次数包，临时大量备份也可选 24小时极速日卡（¥59）。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>3. 购买卡密后如何激活使用？</span><span>＋</span></button>
@@ -891,44 +891,43 @@
 
     // Pricing switcher & SKU selector
     const plans = {
-      sub: {
-        badge: 'Pro 周期畅享卡 · 有效期内不限次',
-        desc: '适合批量备份受限保护频道媒体文件的用户，有效期内不限次数与文件体积',
+      quota: {
+        badge: 'Pro 按次次数包 · 永不过期',
+        desc: '无需绑长订阅，不用不扣次，支持 ¥2.9 单次先试后买，用完随时按需补充',
         defaultSku: 2,
         skus: [
-          { title: '3天畅享卡', sub: '短期集中备份', price: '¥39', unit: '/ 3 天不限次' },
-          { title: '7天周卡', sub: '折合 ¥8.4 / 天', price: '¥59', unit: '/ 7 天不限次' },
-          { title: '15天半月卡', sub: '折合 ¥5.9 / 天', price: '¥89', unit: '/ 15 天不限次', tag: '推荐' },
-          { title: '30天月卡', sub: '折合 ¥4.3 / 天', price: '¥129', unit: '/ 30 天不限次', tag: '最划算' }
-        ],
-        items: [
-          '包含 Free 免费版全部功能',
-          '解锁「禁止保存」受限保护群组原画备份',
-          '有效期内不限下载次数与单个文件体积',
-          '无需注册账号，24 小时自助下单自动发卡',
-          '软件内粘贴卡密 1 秒离线加密激活'
-        ]
-      },
-      quota: {
-        badge: 'Pro 按次试用 & 次数包 · 永不过期',
-        desc: '新用户先 ¥2.9 单次实测效果，或购 10 次包按需扣减，不用不扣次',
-        defaultSku: 0,
-        skus: [
           { title: '单次试用卡', sub: '新客零门槛实测', price: '¥2.9', unit: '/ 1 次受限下载', tag: '体验' },
-          { title: '10次轻享包', sub: '折合 ¥1.9 / 次', price: '¥19', unit: '/ 10 次永不过期', tag: '省34%' }
+          { title: '10次轻享包', sub: '折合 ¥1.90 / 次', price: '¥19', unit: '/ 10 次永不过期' },
+          { title: '30次主力包', sub: '折合 ¥1.63 / 次', price: '¥49', unit: '/ 30 次永不过期', tag: '推荐' },
+          { title: '80次进阶包', sub: '折合 ¥1.36 / 次', price: '¥109', unit: '/ 80 次永不过期', tag: '最划算' }
         ],
         items: [
           '包含 Free 免费版全部功能（普通群永远不扣次）',
           '仅备份受限保护媒体时按文件数精准扣减 1 次',
           '次数永久有效不过期，用完随时补充新卡密',
           '支持大体积原画视频与相册满速分片下载',
+          '无需注册账号，软件内粘贴卡密 1 秒激活'
+        ]
+      },
+      day: {
+        badge: 'Pro 24小时极速日卡 · 临时救急',
+        desc: '适合临时集中整理大批量受限频道视频的用户，激活起 24 小时内不限次数',
+        defaultSku: 0,
+        skus: [
+          { title: '24小时极速日卡', sub: '激活起 24 小时不限次、不限体积', price: '¥59', unit: '/ 24 小时不限次', tag: '救急' }
+        ],
+        items: [
+          '包含 Free 免费版全部功能',
+          '解锁「禁止保存」受限保护群组原画备份',
+          '激活起 24 小时内不限下载次数与单个文件体积',
+          '无需注册账号，24 小时自助下单自动发卡',
           '软件内粘贴卡密 1 秒离线加密激活'
         ]
       }
     };
 
-    let currentPlanKey = 'sub';
-    let currentSkuIdx = plans.sub.defaultSku;
+    let currentPlanKey = 'quota';
+    let currentSkuIdx = plans.quota.defaultSku;
 
     function renderPricing() {
       const p = plans[currentPlanKey];
@@ -940,6 +939,7 @@
       document.getElementById('proList').innerHTML = p.items.map(i => `<li>${i}</li>`).join('');
 
       const grid = document.getElementById('skuGrid');
+      grid.style.gridTemplateColumns = p.skus.length === 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))';
       grid.innerHTML = p.skus.map((s, idx) => `
         <button type="button" class="sku-pill ${idx === currentSkuIdx ? 'active' : ''}" data-sku="${idx}">
           <div>
