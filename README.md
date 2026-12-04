@@ -11,7 +11,7 @@
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 [![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-MediaDock-06b6d4?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 
-[立即下载 v2.5.1](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [English Overview](#-english-overview)
+[立即下载 v2.6.0](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [English Overview](#-english-overview)
 
 </div>
 
@@ -21,7 +21,8 @@
 
 **MediaDock（媒体坞）** 打造原生级跨平台桌面媒体工作台，一套软件轻松管理 **Telegram** 与 **X (Twitter)** 个人有权访问的媒体资料：
 
-- **X (Twitter) 多清晰度视频 & Pro 批量解析一键选画质**：粘贴 `x.com` / `twitter.com` / `t.co` 分享链接免登录解析全部可用 MP4 清晰度（1080p / 720p / 480p / 360p），**单条常规画质永久免费**，**Pro 版支持一次最多 30 条链接并发批量解析、全局一键切换画质（最高清 / 720p / 480p / 省流）与一键批量下载**；支持本地加密配置可选 X Cookie 以访问需登录或年龄分级的个人可见推文。
+- **NEW · X (Twitter) 博主主页媒体批量获取 & 我的喜欢/书签一键归档（Pro）**：支持粘贴 `https://x.com/用户名` 或 `@用户名` 通过内置持久化窗口自动捕获该博主发布的全部视频、GIF 与高清原图；并支持一键捕获本人账号的 **「我的喜欢 (Likes)」** 与 **「我的书签 (Bookmarks)」**，支持按媒体类型筛选、滚动加载更多、全局一键选画质以及一键同步登录态至本地加密 Cookie。
+- **X (Twitter) 多清晰度视频 & Pro 批量解析一键选画质**：粘贴 `x.com` / `twitter.com` / `t.co` 分享链接免登录解析全部可用 MP4 清晰度（1080p / 720p / 480p / 360p），**单条常规画质永久免费**，**Pro 版支持一次最多 30 条链接并发批量解析、全局一键切换画质（最高清 / 720p / 480p / 省流）与一键批量下载**。
 - **Telegram MTProto 官方协议直连 · 1~12 线程分片加速**：群组可视化浏览、整组相册打包、群聊收发消息与大文件上传；普通公开/私密群组**永久免费不限次**，内容保护频道支持 Pro 个人离线原画归档。
 - **统一「媒体工作台」与跨平台「下载管理」**：工作台顶部一键切换 `Telegram` | `X (Twitter)`，下载中心支持按平台筛选、实时进度与速度监控及按群组/作者自动建目录归档。
 - **积分返利与 20% 复购提成兑换**：好友首单激活正式付费卡双方各得 **3 天 Pro**（一次性）；后续每次续费邀请者自动获实付金额 **20%** 积分提成（`1 元 = 100 积分`），满 **90 积分**随时兑换 1 次永不过期 Pro 权益。
@@ -33,12 +34,12 @@
 
 所有正式安装包均托管于 [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest)，绿色无捆绑，内置自动检查更新：
 
-| 操作系统 | 版本架构 | 安装包下载（最新 `v2.5.1`） | 说明 |
+| 操作系统 | 版本架构 | 安装包下载（最新 `v2.6.0`） | 说明 |
 |---|---|---|---|
-| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.5.1.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.5.1/MediaDock-Setup-2.5.1.exe) | 标准安装向导，自动创建桌面快捷方式 |
-| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.5.1.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.5.1/MediaDock-Portable-2.5.1.exe) | 绿色免安装单文件，双击即用 |
-| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.5.1-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.5.1/MediaDock-2.5.1-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
-| **macOS 12+** | Intel (x64) | [MediaDock-2.5.1-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.5.1/MediaDock-2.5.1-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
+| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.6.0.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.6.0/MediaDock-Setup-2.6.0.exe) | 标准安装向导，自动创建桌面快捷方式 |
+| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.6.0.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.6.0/MediaDock-Portable-2.6.0.exe) | 绿色免安装单文件，双击即用 |
+| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.6.0-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.6.0/MediaDock-2.6.0-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
+| **macOS 12+** | Intel (x64) | [MediaDock-2.6.0-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.6.0/MediaDock-2.6.0-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
 
 > 💡 也可访问 [官方网站](https://leemuss.github.io/MediaDock/) 或 [全部历史版本 Releases](https://github.com/Leemuss/MediaDock/releases) 获取最新下载链接。
 
@@ -50,7 +51,7 @@
 |---|:---:|:---:|
 | Telegram 普通公开/私密群组 1~12 线程下载、群聊与大文件上传 | ✅ 永久免费不限次 | ✅ 无限制 |
 | X (Twitter) 推文解析、常规清晰度视频与高清原图下载 | ✅ 永久免费不限次 | ✅ 无限制 |
-| **X (Twitter) 批量解析（最多 30 条）、一键选画质与「最高清」下载** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全档位支持 |
+| **X (Twitter) 批量解析（30 条/次）、博主主页媒体抓取 & 我的喜欢/书签归档** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全档位支持 |
 | **Telegram 内容保护频道 / 私有群组个人离线原画归档** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全量支持 |
 
 ### 💳 透明亲民 Pro 套餐（无自动续费）
