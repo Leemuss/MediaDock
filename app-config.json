@@ -10,7 +10,7 @@
     "releasePage": "https://github.com/Leemuss/tg-media-downloader/releases/latest"
   },
   "shopUrl": "https://wzyp.cn/shop/IVL6X6AN",
-  "apiServerUrl": "https://tg-media-license-server.lb97618.workers.dev",
+  "apiServerUrl": "https://api.leemus.top",
   "supportContact": "",
   "announcement": {
     "enabled": true,
