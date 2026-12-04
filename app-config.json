@@ -1,12 +1,12 @@
 {
-  "latestVersion": "2.0.0",
+  "latestVersion": "2.0.1",
   "minSupportedVersion": "1.4.0",
   "forceUpdate": false,
-  "releaseNotes": "MediaDock v2.0.0 重大升级：\n- 正式更名为 MediaDock（媒体坞），自动无缝继承旧版登录、设置与卡密数据\n- Telegram 群组重磅升级「群组聊天 + 上传/下载一体化工作台」：支持群内发消息、回复、拖拽与批量多线程上传大文件、内联一键高速下载\n- 云端接入 7 层防刷风控、自定义域名（api.leemus.top）国内直连与多通道邮件备份\n- 同步发布 Windows 与 macOS（Apple Silicon & Intel）全平台安装包",
+  "releaseNotes": "MediaDock v2.0.1 更新：\n- 云端用户体系全面升级：支持邮箱注册设密码、密码直登、邮箱验证码重置密码与登录态修改密码\n- 新增可扩展多平台多账号关联表：支持一个云端账号绑定多个 Telegram 及后续多平台账号\n- 全面切换 api.leemus.top 国内直连域名与 leemus.top 专属发信服务",
   "downloads": {
-    "winSetup": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.0/MediaDock-Setup-2.0.0.exe",
-    "winPortable": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.0/MediaDock-Portable-2.0.0.exe",
-    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.0/MediaDock-2.0.0-mac-arm64.dmg",
+    "winSetup": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.1/MediaDock-Setup-2.0.1.exe",
+    "winPortable": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.1/MediaDock-Portable-2.0.1.exe",
+    "mac": "https://github.com/Leemuss/tg-media-downloader/releases/download/v2.0.1/MediaDock-2.0.1-mac-arm64.dmg",
     "releasePage": "https://github.com/Leemuss/tg-media-downloader/releases/latest"
   },
   "shopUrl": "https://wzyp.cn/shop/IVL6X6AN",
