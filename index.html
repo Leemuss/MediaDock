@@ -3,11 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediaDock（媒体坞） — 跨平台 Telegram 媒体高速下载与归档工具</title>
-  <meta name="description" content="原生跨平台 macOS & Windows Telegram 媒体管理工具：支持已加入群组可视化浏览、多线程分片高速下载、整组相册打包归档与本地加密存储。" />
-  <meta property="og:title" content="MediaDock（媒体坞） — 跨平台 Telegram 媒体高速下载工具" />
-  <meta property="og:description" content="MTProto 官方协议直连 · 1~12 线程并发分片加速 · 支持 Windows 与 macOS。" />
+  <title>MediaDock（媒体坞） — Telegram 群组/频道视频图片高速批量下载器 (Windows &amp; macOS)</title>
+  <meta name="description" content="MediaDock（媒体坞）是一款跨平台 macOS &amp; Windows Telegram 媒体高速批量下载与归档工具：支持已加入群组可视化浏览、禁止保存受限内容解锁备份、1~12线程分片加速、整组相册打包、群聊大文件上传与本地加密存储。" />
+  <meta name="keywords" content="MediaDock,媒体坞,Telegram下载器,TG下载器,Telegram视频下载,Telegram群组批量下载,Telegram禁止保存下载,Telegram受限内容下载,Telegram Media Downloader,macOS,Windows" />
+  <link rel="canonical" href="https://leemuss.github.io/tg-media-downloader/" />
+  <meta property="og:title" content="MediaDock（媒体坞） — Telegram 媒体高速批量下载与归档工具" />
+  <meta property="og:description" content="MTProto 官方协议直连 · 1~12 线程并发分片加速 · 支持受限群组归档与整组相册打包 · Windows &amp; macOS。" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leemuss.github.io/tg-media-downloader/" />
+  <meta property="og:site_name" content="MediaDock（媒体坞）" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MediaDock（媒体坞） — Telegram 媒体高速批量下载器" />
+  <meta name="twitter:description" content="跨平台 Windows &amp; macOS Telegram 群组媒体高速下载、相册批量归档与受限内容备份工具。" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MediaDock（媒体坞）",
+      "alternateName": ["TG Media Downloader", "Telegram 媒体高速下载器"],
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, macOS 12+",
+      "softwareVersion": "2.1.2",
+      "url": "https://leemuss.github.io/tg-media-downloader/",
+      "downloadUrl": "https://github.com/Leemuss/tg-media-downloader/releases/latest",
+      "description": "跨平台 Telegram 群组与频道媒体高速批量下载工具，支持 1~12 线程分片加速、整组相册打包、禁止保存受限内容备份与本地加密存储。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      }
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ca5e0'/%3E%3Cstop offset='1' stop-color='%230071e3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M48 16L27 37M48 16L36 49l-7-12-12-7L48 16z' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -601,18 +628,18 @@
         <a href="#download">下载安装</a>
         <a href="#faq">常见问题</a>
       </nav>
-      <a href="#download" class="btn btn-primary btn-sm">免费下载 v2.1.1</a>
+      <a href="#download" class="btn btn-primary btn-sm">免费下载 v2.1.2</a>
     </div>
   </header>
 
   <section class="hero">
-    <div class="eyebrow">v2.1.1 正式发布 · MediaDock 媒体坞</div>
+    <div class="eyebrow">v2.1.2 正式发布 · MediaDock 媒体坞</div>
     <h1>多平台高速媒体工作台，原生桌面体验</h1>
     <p class="lead">
       统一账号管理与多平台媒体归档桌面客户端。当前已深度支持 Telegram 群组可视化浏览、群内聊天收发、多线程分片高速下载与整组相册打包，后续将陆续接入 X、抖音、快手等平台。
     </p>
     <div class="hero-cta">
-      <a href="#download" class="btn btn-primary">下载 Windows 版 v2.1.1</a>
+      <a href="#download" class="btn btn-primary">下载 Windows 版 v2.1.2</a>
       <a href="#pricing" class="btn btn-secondary">查看全新亲民套餐</a>
     </div>
     <div class="hero-meta">Windows 10/11 (x64) · 普通群组永久免费 · 受限群组低至 ¥1 起</div>
@@ -636,7 +663,7 @@
           <div class="traffic-lights">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
           </div>
-          <span>MediaDock（媒体坞） — v2.1.1</span>
+          <span>MediaDock（媒体坞） — v2.1.2</span>
           <span style="font-family: var(--font-mono); font-size: 11.5px;">多线程 · 6× 加速</span>
         </div>
         <div class="mac-body">
@@ -819,25 +846,26 @@
   <div class="section-band" id="download">
     <section class="section">
       <div class="section-head">
-        <h2>下载 MediaDock（媒体坞） v2.1.1</h2>
+        <h2>下载 MediaDock（媒体坞） v2.1.2</h2>
         <p>官方二进制安装包托管于 GitHub Releases，绿色无捆绑，内置自动检查更新与账号数据同步。</p>
       </div>
       <div class="dl-grid">
         <div class="dl-card">
-          <span class="badge badge-blue" style="align-self:flex-start;">Windows 10 / 11 (x64) · 最新 v2.1.1</span>
+          <span class="badge badge-blue" style="align-self:flex-start;">Windows 10 / 11 (x64) · 最新 v2.1.2</span>
           <h3 style="font-size:20px;">Windows 安装版 &amp; 便携版</h3>
           <p style="font-size:14px;color:var(--text-secondary);flex:1;">内置 Clash / v2rayN / 系统代理自动识别，支持安装向导与绿色免安装单文件版。</p>
           <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
-            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.1/MediaDock-Setup-2.1.1.exe" target="_blank" rel="noopener" class="btn btn-primary btn-sm">下载 Windows 安装包 (.exe)</a>
-            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.1/MediaDock-Portable-2.1.1.exe" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">绿色便携版 (.exe)</a>
+            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.2/MediaDock-Setup-2.1.2.exe" target="_blank" rel="noopener" class="btn btn-primary btn-sm">下载 Windows 安装包 (.exe)</a>
+            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.2/MediaDock-Portable-2.1.2.exe" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">绿色便携版 (.exe)</a>
           </div>
         </div>
         <div class="dl-card">
-          <span class="badge badge-free" style="align-self:flex-start;">macOS 12+</span>
+          <span class="badge badge-free" style="align-self:flex-start;">macOS 12+ · 最新 v2.1.2</span>
           <h3 style="font-size:20px;">macOS Apple Silicon &amp; Intel</h3>
           <p style="font-size:14px;color:var(--text-secondary);flex:1;">原生毛玻璃侧边栏、红绿灯标题栏与 ⌘ 快捷键体系，深度贴合 macOS 桌面美学。</p>
           <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
-            <a href="https://github.com/Leemuss/tg-media-downloader/releases" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">前往 Releases 查看 macOS 版本</a>
+            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.2/MediaDock-2.1.2-mac-arm64.dmg" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Apple Silicon (M1~M4 .dmg)</a>
+            <a href="https://github.com/Leemuss/tg-media-downloader/releases/download/v2.1.2/MediaDock-2.1.2-mac-x64.dmg" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Intel 芯片 (.dmg)</a>
           </div>
         </div>
       </div>
