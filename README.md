@@ -11,7 +11,7 @@
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 [![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-MediaDock-06b6d4?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 
-[立即下载 v2.7.2](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [English Overview](#-english-overview)
+[立即下载 v2.7.2](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [免责声明](#-免责声明与风险规避说明) · [English Overview](#-english-overview)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## 为什么选择 MediaDock（媒体坞）？
 
-**MediaDock（媒体坞）** 打造原生级跨平台桌面媒体工作台，一套软件轻松管理 **Telegram** 与 **X (Twitter)** 个人有权访问的媒体资料：
+**MediaDock（媒体坞）** 打造原生级跨平台桌面媒体工作台，一套软件轻松管理 **Telegram**、**X (Twitter)** 与 **YouTube** 个人有权访问的媒体资料：
 
 - **NEW · YouTube 原画频道分页下载 & `cookies.txt` 安全导入**：支持单条解析（4K / 2K / 1080p / 720p / 480p / 360p / 纯音频 M4A）、批量解析（最多 30 条）与博主频道主页（视频 / 短视频 Shorts / 直播回放）分页展示，内置无损音视频 MP4 封装引擎；支持标准 `cookies.txt` / JSON / Cookie 一键导入（仅保留 `youtube.com` 必要字段并经系统密钥链加密存于本机、绝不上传，兼容 Google 安全策略）；**所有解析浏览与单条 720p/纯音频永久免费下载**，1080p/2K/4K 与多选/一键全选批量下载享 Pro 权益。
 - **X (Twitter) 媒体/原创帖子/转推三分类分页抓取 & 内置一键登录**：单条解析、批量解析、博主主页（媒体 / 原创帖子 / 转推独立分页，支持单选/多选/一键全选下载）及本人「我的喜欢 / 书签」全部免费浏览不扣次数；内置官方 X 登录窗口，凭证经系统密钥链加密存于本机。
@@ -91,11 +91,28 @@
 
 ---
 
+## ⚠️ 免责声明与风险规避说明
+
+> 在下载或使用 MediaDock（媒体坞）前，请仔细阅读以下条款；完整中英文声明详见 [DISCLAIMER.md](./DISCLAIMER.md)。
+
+1. **合法用途限定**：本软件为本地桌面资料整理与离线归档工具，**仅限用于个人已拥有合法访问权限的公开或授权内容的学习研究与个人备份**。严禁用于未经授权的版权二次传播、商业搬运或任何违反当地法律法规及第三方平台条款的行为。
+2. **绝不绕过 DRM 与付费墙**：本软件**不提供、亦不支持**任何绕过付费会员墙、破解商业数字版权保护（DRM）或突破平台访问控制的功能。
+3. **第三方账号数据绝不上传**：本软件**不收集、不留存、不向任何服务器上传**您的 Telegram、X (Twitter)、YouTube 账号密码、Session 或 Cookie；所有本机可选凭证均经 **Windows DPAPI / macOS Keychain** 系统密钥链加密保存于您的个人设备，随时可一键清除。
+4. **账号风控与风险规避**：
+   - 请合理控制下载并发数与请求频次，避免短时间高频批量访问触发第三方平台限流或风控校验；
+   - 优先使用稳定、可信的网络节点，切勿将本机导出的 `cookies.txt` 分享给他人或上传至公开平台；
+   - 因违反第三方平台规则、滥用抓取或使用异常网络节点导致的账号限制与相关风险，由使用者自行承担。
+5. **独立第三方与责任限制**：MediaDock 为独立第三方桌面工具，与 **Telegram Messenger Inc.**、**X Corp.**、**Google LLC / YouTube** 无任何官方隶属或合作关系。软件按「现状（AS IS）」提供，开发者不对使用本软件产生的任何直接或间接损失承担法律责任；如有版权或合规反馈，请通过 GitHub Issues 联系我们及时处理。
+
+---
+
 ## 🌍 English Overview
 
-**MediaDock** is a native-feeling cross-platform desktop workspace for **Windows** and **macOS (Apple Silicon & Intel)** supporting high-speed **Telegram** and **X (Twitter)** media downloading and unified queue management.
+**MediaDock** is a native-feeling cross-platform desktop workspace for **Windows** and **macOS (Apple Silicon & Intel)** supporting high-speed **Telegram**, **X (Twitter)**, and **YouTube** personal media archiving and unified queue management.
 
-- **X (Twitter) Multi-Quality & Pro Batch Downloader**: No-login public tweet resolution with selectable MP4 resolutions (standard free; Pro batch parsing up to 30 links concurrently with one-click quality presets & highest quality) + optional locally encrypted Cookie for authenticated posts.
-- **Telegram MTProto Multi-Threaded Downloader**: 1–12 concurrent chunk workers, visual group browser, album bundling, group chat & large-file uploads.
+- **YouTube Multi-Quality & Channel Pagination**: Single/batch resolution (up to 4K/2K/1080p/720p/M4A) with built-in lossless fMP4 muxing, paginated channel browsing (`Videos / Shorts / Streams`), and optional locally encrypted `cookies.txt` import.
+- **X (Twitter) Multi-Quality & Creator Pagination**: Public tweet resolution, batch parsing (up to 30 links), categorized creator timelines (`Media / Posts / Reposts`), and locally encrypted optional session support.
+- **Telegram MTProto Multi-Threaded Client**: 1–12 concurrent chunk workers, visual group browser, album bundling, group chat & large-file uploads.
+- **Disclaimer & Compliance**: MediaDock is strictly intended for lawful personal archiving of content you already have legitimate access to. It does **not** bypass paywalls or DRM, never uploads third-party credentials, and is not affiliated with Telegram, X, or YouTube. See [DISCLAIMER.md](./DISCLAIMER.md) for full details.
 
-👉 **Download latest release**: [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest) | [Official Website](https://leemuss.github.io/MediaDock/)
+👉 **Download latest release**: [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest) | [Official Website](https://leemuss.github.io/MediaDock/) | [Full Disclaimer](./DISCLAIMER.md)
