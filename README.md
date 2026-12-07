@@ -1,17 +1,17 @@
 <div align="center">
 
-# MediaDock（媒体坞） · Telegram & X (Twitter) 跨平台高速媒体工作台
+# MediaDock（媒体坞） · Telegram & X & YouTube 跨平台高速媒体工作台
 
-**跨平台 Telegram 群组/频道与 X (Twitter) 多清晰度批量下载桌面客户端（Windows & macOS）**
+**跨平台 Telegram、X (Twitter) 与 YouTube 多清晰度批量下载桌面客户端（Windows & macOS）**
 
-*Fast Cross-Platform Telegram & X (Twitter) Multi-Quality Batch Media Downloader*
+*Fast Cross-Platform Telegram, X (Twitter) & YouTube Multi-Quality Batch Media Downloader*
 
 [![Latest Release](https://img.shields.io/github/v/release/Leemuss/MediaDock?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2563eb&style=for-the-badge)](https://github.com/Leemuss/MediaDock/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/Leemuss/MediaDock/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=248a3d&style=for-the-badge)](https://github.com/Leemuss/MediaDock/releases)
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 [![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-MediaDock-06b6d4?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
 
-[立即下载 v2.6.7](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [English Overview](#-english-overview)
+[立即下载 v2.7.0](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [English Overview](#-english-overview)
 
 </div>
 
@@ -21,7 +21,8 @@
 
 **MediaDock（媒体坞）** 打造原生级跨平台桌面媒体工作台，一套软件轻松管理 **Telegram** 与 **X (Twitter)** 个人有权访问的媒体资料：
 
-- **NEW · X (Twitter) 全部解析免费开放 & 全量自动捕获（支持暂停/继续）**：单条解析、批量解析、博主主页（支持「仅博主媒体 / 全部帖子含转推」双模式并严格按博主过滤）以及本人「我的喜欢 / 书签」均**完全免费开放不扣次数**，新增一键 **「捕获全部」** 自动翻页（支持随时暂停与续抓）、**发布时间倒序排列**与**关键字实时搜索**；下载管理支持按 X 博主筛选与**分页展示**。
+- **NEW · YouTube 原画纯净下载 & 频道主页分页归档**：支持单条解析（4K / 2K / 1080p / 720p / 480p / 360p / 纯音频 M4A）、批量解析（最多 30 条）与博主频道主页（视频 / 短视频 Shorts / 直播回放）分页展示，内置无损音视频 MP4 封装引擎；**所有解析浏览与单条 720p/纯音频永久免费下载**，1080p/2K/4K 与多选/一键全选批量下载享 Pro 权益。
+- **X (Twitter) 媒体/原创帖子/转推三分类分页抓取 & 内置一键登录**：单条解析、批量解析、博主主页（媒体 / 原创帖子 / 转推独立分页，支持单选/多选/一键全选下载）及本人「我的喜欢 / 书签」全部免费浏览不扣次数；内置官方 X 登录窗口，凭证经系统密钥链加密存于本机。
 - **X (Twitter) 多清晰度视频 & Pro 批量解析一键选画质**：粘贴 `x.com` / `twitter.com` / `t.co` 分享链接免登录解析全部可用 MP4 清晰度（1080p / 720p / 480p / 360p），**单条常规画质永久免费**，**Pro 版支持一次最多 30 条链接并发批量解析、全局一键切换画质（最高清 / 720p / 480p / 省流）与一键批量下载**。
 - **Telegram MTProto 官方协议直连 · 1~12 线程分片加速**：群组可视化浏览、整组相册打包、群聊收发消息与大文件上传；普通公开/私密群组**永久免费不限次**，内容保护频道支持 Pro 个人离线原画归档。
 - **统一「媒体工作台」与跨平台「下载管理」**：工作台顶部一键切换 `Telegram` | `X (Twitter)`，下载中心支持按平台筛选、实时进度与速度监控及按群组/作者自动建目录归档。
@@ -34,12 +35,12 @@
 
 所有正式安装包均托管于 [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest)，绿色无捆绑，内置自动检查更新：
 
-| 操作系统 | 版本架构 | 安装包下载（最新 `v2.6.7`） | 说明 |
+| 操作系统 | 版本架构 | 安装包下载（最新 `v2.7.0`） | 说明 |
 |---|---|---|---|
-| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.6.7.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.6.7/MediaDock-Setup-2.6.7.exe) | 标准安装向导，自动创建桌面快捷方式 |
-| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.6.7.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.6.7/MediaDock-Portable-2.6.7.exe) | 绿色免安装单文件，双击即用 |
-| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.6.7-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.6.7/MediaDock-2.6.7-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
-| **macOS 12+** | Intel (x64) | [MediaDock-2.6.7-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.6.7/MediaDock-2.6.7-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
+| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.7.0.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.7.0/MediaDock-Setup-2.7.0.exe) | 标准安装向导，自动创建桌面快捷方式 |
+| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.7.0.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.7.0/MediaDock-Portable-2.7.0.exe) | 绿色免安装单文件，双击即用 |
+| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.7.0-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.7.0/MediaDock-2.7.0-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
+| **macOS 12+** | Intel (x64) | [MediaDock-2.7.0-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.7.0/MediaDock-2.7.0-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
 
 > 💡 也可访问 [官方网站](https://leemuss.github.io/MediaDock/) 或 [全部历史版本 Releases](https://github.com/Leemuss/MediaDock/releases) 获取最新下载链接。
 
