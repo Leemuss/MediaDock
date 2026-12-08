@@ -2,34 +2,58 @@
 
 # MediaDock（媒体坞） · Telegram & X & YouTube 跨平台高速媒体工作台
 
-**跨平台 Telegram、X (Twitter) 与 YouTube 多清晰度批量下载桌面客户端（Windows & macOS）**
+**跨平台 Telegram、X (Twitter) 与 YouTube 多清晰度批量下载、Markdown 图文导出与双语字幕归档桌面客户端（Windows & macOS）**
 
-*Fast Cross-Platform Telegram, X (Twitter) & YouTube Multi-Quality Batch Media Downloader*
+*Cross-Platform Telegram, X (Twitter) & YouTube Desktop Media Archiving Workspace*
 
 [![Latest Release](https://img.shields.io/github/v/release/Leemuss/MediaDock?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2563eb&style=for-the-badge)](https://github.com/Leemuss/MediaDock/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/Leemuss/MediaDock/total?label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=248a3d&style=for-the-badge)](https://github.com/Leemuss/MediaDock/releases)
-[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
-[![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-MediaDock-06b6d4?style=for-the-badge)](https://leemuss.github.io/MediaDock/)
+[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://mediadock.leemus.top/)
+[![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-mediadock.leemus.top-06b6d4?style=for-the-badge)](https://mediadock.leemus.top/)
 
-[立即下载 v2.8.2](#-下载与安装) · [官方网站](https://leemuss.github.io/MediaDock/) · [核心亮点](#-为什么选择-mediadock媒体坞) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [常见问题](#-常见问题-faq) · [免责声明](#-免责声明与风险规避说明) · [English Overview](#-english-overview)
+[立即下载 v2.8.2](#-下载与安装) · [官方网站](https://mediadock.leemus.top/) · [界面实景预览](#-桌面端界面实景预览) · [实用教程](#-使用指南与教程) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [官方社区与反馈](#-官方社区与反馈通道) · [免责声明](#-免责声明与风险规避说明) · [English Overview](#-english-overview)
 
 </div>
 
 ---
 
-## 为什么选择 MediaDock（媒体坞）？
+## 📸 桌面端界面实景预览
+
+### 1. X (Twitter) 推文解析 · 高清原图下载 & Obsidian / Typora 离线 Markdown 图文归档
+支持单条、批量与博主主页（媒体 / 原创帖子 / 转推 / 我的喜欢 / 书签）分页浏览与类型筛选，一键导出带 YAML Frontmatter 的 `.md` 文档并自动下载全部高清原图至本地相对目录，离线阅读永不图裂。
+
+![MediaDock X 推文导出 Markdown 与本地原图界面预览](./assets/showcase-x-markdown.png)
+
+### 2. YouTube 4K / 1080p 原画无损封装 & 零 AI 成本官方中英双语 SRT 字幕提取
+内置纯 JavaScript fMP4 无损音视频封装引擎（无需外置 FFmpeg），免登录直连解析与频道分页浏览；支持零额外 AI 费用直接提取官方多语言字幕与时间轴精准对齐的中英双语对照 `.srt`。
+
+![MediaDock YouTube 原画封装与官方双语字幕提取界面预览](./assets/showcase-youtube-subtitles.png)
+
+### 3. 跨平台「订阅追踪」定时自动归档 & Telegram 1~12 线程统一高速队列
+自动记录关注博主的历史基线，后续轮询仅精准捕获新发布作品并按自定义模板 `{date}_{author}_{title}_{quality}` 自动归档；Telegram 群组与频道支持 1~12 线程 512KB 分片加速与整组相册打包。
+
+![MediaDock 跨平台博主订阅自动追踪与高速下载队列界面预览](./assets/showcase-subscriptions.png)
+
+---
+
+## 🚀 为什么选择 MediaDock（媒体坞）？
 
 **MediaDock（媒体坞）** 打造原生级跨平台桌面媒体工作台，一套软件轻松管理 **Telegram**、**X (Twitter)** 与 **YouTube** 个人有权访问的媒体资料：
 
-- **NEW · X (Twitter) 纯文字 / 图文推文一键导出 Markdown (`.md` + 本地高清原图包)**：支持单条、批量与博主主页（媒体 / 原创帖子 / 转推 / 喜欢 / 书签）解析纯文字与图文推文，一键导出 Obsidian / Typora / Notion 通用的 `.md` 文档并自动将全部高清原图下载至本地相对目录（离线永不图裂；单条导出永久免费，批量合并导出图文合集享 Pro 权益）。
-- **订阅追踪（X / YouTube 博主定时自动归档）& YouTube 官方双语字幕提取**：新增独立「订阅追踪」页，自动记录历史基线仅拉取新发布作品（免费可追踪 2 个并手动检查，Pro 无限数量 + 后台定时静默归档）；YouTube 支持免登录 `visitorData` 自动会话刷新及零 AI 成本提取官方多语言字幕（`.txt` 免费，时间轴 `.srt` 与中英双语对照 `.srt` 享 Pro 权益），并支持跨平台自定义归档命名模板 `{date}_{author}_{title}_{quality}`。
-- **YouTube 原画频道分页下载 & 免插件 cURL / `cookies.txt` 安全导入**：支持单条解析（4K / 2K / 1080p / 720p / 480p / 360p / 纯音频 M4A）、批量解析（最多 30 条）与博主频道主页（视频 / 短视频 Shorts / 直播回放）分页展示，内置无损音视频 MP4 封装引擎；无需安装浏览器扩展即可从剪贴板一键识别浏览器 `Copy as cURL` / `fetch` / `cookies.txt` 并经系统密钥链本地加密保存；**所有解析浏览与单条 720p/纯音频永久免费下载**，1080p/2K/4K 与多选/一键全选批量下载享 Pro 权益。
-- **X (Twitter) 媒体/原创帖子/转推三分类分页抓取 & 内置一键登录**：单条解析、批量解析、博主主页（媒体 / 原创帖子 / 转推独立分页，支持单选/多选/一键全选下载）及本人「我的喜欢 / 书签」全部免费浏览不扣次数；内置官方 X 登录窗口，凭证经系统密钥链加密存于本机。
-- **X (Twitter) 多清晰度视频 & Pro 批量解析一键选画质**：粘贴 `x.com` / `twitter.com` / `t.co` 分享链接免登录解析全部可用 MP4 清晰度（1080p / 720p / 480p / 360p），**单条常规画质永久免费**，**Pro 版支持一次最多 30 条链接并发批量解析、全局一键切换画质（最高清 / 720p / 480p / 省流）与一键批量下载**。
-- **Telegram MTProto 官方协议直连 · 1~12 线程分片加速**：群组可视化浏览、整组相册打包、群聊收发消息与大文件上传；普通公开/私密群组**永久免费不限次**，内容保护频道支持 Pro 个人离线原画归档。
-- **统一「媒体工作台」与跨平台「下载管理」**：工作台顶部一键切换 `Telegram` | `X (Twitter)`，下载中心支持按平台筛选、实时进度与速度监控及按群组/作者自动建目录归档。
+- **X (Twitter) 纯文字 / 图文推文一键导出 Markdown (`.md` + 本地高清原图包)**：支持单条、批量与博主主页（媒体 / 原创帖子 / 转推 / 喜欢 / 书签）解析纯文字与多图图文，导出标准 `.md` 并自动本地化全部原图（单条导出永久免费，批量合并导出图文合集享 Pro 权益）。
+- **订阅追踪（X / YouTube 博主定时自动归档）& 自定义归档命名模板**：新增独立「订阅追踪」页，自动建立历史基线仅拉取新作品（免费可追踪 2 个并手动检查，Pro 无限数量 + 后台定时静默归档）；支持跨平台自定义文件名模板 `{date}_{author}_{title}_{quality}`。
+- **YouTube 官方中英双语 SRT 字幕提取 & 4K/1080p 内置无损封装**：支持单条、批量（最多 30 条）与博主频道主页（视频 / 短视频 Shorts / 直播回放）分页浏览；0 AI 成本提取官方多语言字幕（`.txt` 永久免费，时间轴 `.srt` 与中英双语 `.srt` 享 Pro）；**所有解析浏览与单条 720p / 360p / 纯音频 M4A 永久免费下载**，1080p / 2K / 4K 与批量下载享 Pro。
+- **免扩展安全导入本机登录态**：支持免登录 `visitorData` 自动刷新与多通道调度；如需登录态，无需安装任何第三方浏览器扩展，支持从剪贴板一键识别 `Copy as cURL` / `fetch` / `cookies.txt` 并经 **Windows DPAPI / macOS Keychain** 本地加密保存。
+- **Telegram MTProto 官方协议直连 · 1~12 线程分片加速**：群组可视化浏览、整组相册打包、群聊收发消息与大文件拖拽上传；普通公开/私密群组**永久免费不限次**，已加入的内容保护频道支持 Pro 个人离线原画归档。
 - **邀请返利与 20% 复购积分兑换**：好友首单激活正式付费卡双方各得 **3 天 Pro**；好友后续每次续费你持续获得 **20% 积分返利**，满 **90 积分**随时兑换 1 次永不过期 Pro 权益。
-- **本地加密零上传**：内置 Clash / v2rayN / Surge / 系统代理自动检测；敏感会话与 Cookie 均通过 **Windows DPAPI / macOS Keychain** 加密存于本机。
+
+---
+
+## 📖 使用指南与教程
+
+- 📝 [X (Twitter) 推文与图文一键导出 Markdown (.md) 离线原图教程（Obsidian / Typora）](https://mediadock.leemus.top/guides/x-to-markdown.html)
+- 🎬 [YouTube 官方多语言与中英双语 SRT 字幕提取教程（0 AI 成本、免外置 FFmpeg）](https://mediadock.leemus.top/guides/youtube-bilingual-subtitles.html)
+- ⚡ [Telegram 群组与频道相册 1~12 线程高速下载与跨平台自动归档教程](https://mediadock.leemus.top/guides/telegram-group-archive.html)
 
 ---
 
@@ -44,7 +68,7 @@
 | **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.8.2-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.2/MediaDock-2.8.2-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
 | **macOS 12+** | Intel (x64) | [MediaDock-2.8.2-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.2/MediaDock-2.8.2-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
 
-> 💡 也可访问 [官方网站](https://leemuss.github.io/MediaDock/) 或 [全部历史版本 Releases](https://github.com/Leemuss/MediaDock/releases) 获取最新下载链接。
+> 💡 也可访问官方网站 [mediadock.leemus.top](https://mediadock.leemus.top/)（备用镜像：[leemuss.github.io/MediaDock](https://leemuss.github.io/MediaDock/)）或 [全部历史版本 Releases](https://github.com/Leemuss/MediaDock/releases) 获取最新安装包。
 
 ---
 
@@ -52,9 +76,12 @@
 
 | 功能特性 | 免费版 | Pro 授权（5 档透明方案） |
 |---|:---:|:---:|
-| Telegram 普通公开/私密群组 1~12 线程下载、群聊与大文件上传 | ✅ 永久免费不限次 | ✅ 无限制 |
-| X (Twitter) 推文解析、常规清晰度视频与高清原图下载 | ✅ 永久免费不限次 | ✅ 无限制 |
-| **X (Twitter) 批量解析（30 条/次）、博主主页媒体抓取 & 我的喜欢/书签归档** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全档位支持 |
+| Telegram 普通公开/私密群组 1~12 线程下载、相册打包、群聊与大文件上传 | ✅ 永久免费不限次 | ✅ 无限制 |
+| X (Twitter) 推文解析、常规清晰度视频、高清原图 & **单条导出 Markdown 图文包** | ✅ 永久免费不限次 | ✅ 无限制 |
+| YouTube 单条/批量解析、频道分页浏览、**720p / 360p / 纯音频 M4A & 原文 .txt 字幕** | ✅ 永久免费不限次 | ✅ 无限制 |
+| 跨平台「订阅追踪」（X / YouTube 博主新作品检测） | ✅ 最多 2 个 · 手动检查 | ✅ 无限数量 · 定时静默自动归档 |
+| **YouTube 1080p / 2K / 4K 超清封装、中英双语 .srt 字幕 & 多选批量下载** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全档位支持 |
+| **X 批量解析（30 条/次）、批量合并导出 MD 合集 & 最高清批量下载** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全档位支持 |
 | **Telegram 内容保护频道 / 私有群组个人离线原画归档** | 🎁 首单邀请 3 天 / 90 积分兑 1 次 | ✅ 全量支持 |
 
 ### 💳 透明亲民 Pro 套餐（无自动续费）
@@ -71,18 +98,27 @@
 
 ---
 
+## 💬 官方社区与反馈通道
+
+- 🌐 **官方网站与图文教程**：[https://mediadock.leemus.top/](https://mediadock.leemus.top/)
+- 📦 **最新版本与更新日志**：[GitHub Releases](https://github.com/Leemuss/MediaDock/releases)
+- 🐛 **问题反馈与功能建议**：[GitHub Issues](https://github.com/Leemuss/MediaDock/issues)（欢迎提交新功能需求或平台适配反馈）
+- ⭐ 如果 MediaDock 提升了你的个人资料归档效率，欢迎点击右上角 **Star** 支持项目持续迭代！
+
+---
+
 ## ❓ 常见问题 (FAQ)
 
 <details>
-<summary><b>1. 使用 X (Twitter) 下载需要登录账号吗？</b></summary>
+<summary><b>1. 使用 X (Twitter) 或 YouTube 下载需要登录账号吗？</b></summary>
 
-不需要。X 公开推文通过本机代理免登录直接解析全部画质与高清原图，完全独立于 Telegram 登录态；仅在访问需登录或年龄分级可见的个人推文时才需要配置本地加密的 X Cookie。
+大多数公开内容免登录即可直接解析：X 公开推文与原图完全免登录可用；YouTube 默认内置 `visitorData` 访客会话刷新与多通道自动调度。仅在浏览 X 博主原创帖子/书签或部分代理 IP 触发 YouTube 校验时，才需要配置经本机密钥链加密的可选登录态。
 </details>
 
 <details>
-<summary><b>2. 我的 Telegram 会话和 X Cookie 安全吗？</b></summary>
+<summary><b>2. 我的 Telegram 会话、X Cookie 和 YouTube 凭证安全吗？</b></summary>
 
-安全。Telegram 会话凭证与可选 X Cookie 均经操作系统原生密钥库（Windows DPAPI / macOS Keychain）加密保护存放在本地，**绝不上传任何聊天内容、媒体文件或账号凭据**。
+安全。所有第三方账号会话与可选 Cookie 均经操作系统原生加密密钥库（Windows DPAPI / macOS Keychain）保护存放在本地，**绝不上传任何聊天内容、媒体文件或账号凭据**，且随时可一键清除。
 </details>
 
 <details>
@@ -110,11 +146,11 @@
 
 ## 🌍 English Overview
 
-**MediaDock** is a native-feeling cross-platform desktop workspace for **Windows** and **macOS (Apple Silicon & Intel)** supporting high-speed **Telegram**, **X (Twitter)**, and **YouTube** personal media archiving and unified queue management.
+**MediaDock** is a native-feeling cross-platform desktop workspace for **Windows** and **macOS (Apple Silicon & Intel)** supporting high-speed **Telegram**, **X (Twitter)**, and **YouTube** personal media archiving, Markdown clipping, bilingual subtitle extraction, and creator subscription tracking.
 
-- **YouTube Multi-Quality & Channel Pagination**: Single/batch resolution (up to 4K/2K/1080p/720p/M4A) with built-in lossless fMP4 muxing, paginated channel browsing (`Videos / Shorts / Streams`), and optional locally encrypted `cookies.txt` import.
-- **X (Twitter) Multi-Quality & Creator Pagination**: Public tweet resolution, batch parsing (up to 30 links), categorized creator timelines (`Media / Posts / Reposts`), and locally encrypted optional session support.
-- **Telegram MTProto Multi-Threaded Client**: 1–12 concurrent chunk workers, visual group browser, album bundling, group chat & large-file uploads.
+- **X (Twitter) to Markdown + HD Images**: Export text and multi-photo posts into offline-ready `.md` bundles with YAML frontmatter and locally saved original images for Obsidian / Typora / Notion.
+- **YouTube Multi-Quality & Bilingual SRT Subtitles**: Built-in lossless fMP4 muxing (no external FFmpeg required), zero-AI-cost official multi-language `.txt` / `.srt` and bilingual subtitle extraction, and paginated channel browsing (`Videos / Shorts / Streams`).
+- **Creator Subscription Auto-Tracker & Telegram MTProto Acceleration**: Track X / YouTube creators with baseline diffing and custom filename templates, plus 1–12 concurrent chunk workers for Telegram groups and albums.
 - **Disclaimer & Compliance**: MediaDock is strictly intended for lawful personal archiving of content you already have legitimate access to. It does **not** bypass paywalls or DRM, never uploads third-party credentials, and is not affiliated with Telegram, X, or YouTube. See [DISCLAIMER.md](./DISCLAIMER.md) for full details.
 
-👉 **Download latest release**: [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest) | [Official Website](https://leemuss.github.io/MediaDock/) | [Full Disclaimer](./DISCLAIMER.md)
+👉 **Download latest release**: [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest) | [Official Website](https://mediadock.leemus.top/) | [Issues & Feedback](https://github.com/Leemuss/MediaDock/issues) | [Full Disclaimer](./DISCLAIMER.md)

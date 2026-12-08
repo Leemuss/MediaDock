@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X (Twitter) 推文与图文一键导出 Markdown (.md) 离线原图教程（Obsidian / Typora） — MediaDock 媒体坞</title>
+  <meta name="description" content="详细教程：如何使用 MediaDock（媒体坞）在 Windows / macOS 上将 X (Twitter) 纯文字与多图图文推文、博主主页、我的喜欢与书签一键导出为带本地高清原图的 Markdown (.md) 文档，完美适配 Obsidian、Typora 与 Notion 离线归档，永久不图裂。" />
+  <meta name="keywords" content="X推文导出Markdown,Twitter保存为MD,Obsidian归档推文,Typora保存X图文,Twitter高清原图下载,X书签批量导出,MediaDock,媒体坞" />
+  <link rel="canonical" href="https://mediadock.leemus.top/guides/x-to-markdown.html" />
+  <meta property="og:title" content="X (Twitter) 推文与图文一键导出 Markdown (.md) 离线原图教程 — MediaDock" />
+  <meta property="og:description" content="单条导出永久免费，自动下载全部高清原图至本地相对目录，直接拖入 Obsidian / Typora 离线阅读不图裂。" />
+  <meta property="og:image" content="https://mediadock.leemus.top/assets/showcase-x-markdown.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mediadock.leemus.top/guides/x-to-markdown.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "如何将 X (Twitter) 图文推文一键导出为本地 Markdown (.md) 文档并保存高清原图",
+      "description": "使用 MediaDock（媒体坞）桌面客户端解析 X (Twitter) 纯文字与多图推文，自动生成带 YAML Frontmatter 的 Markdown 文件并保存本地原图包。",
+      "image": "https://mediadock.leemus.top/assets/showcase-x-markdown.png",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "下载并打开 MediaDock 桌面工作台",
+          "text": "安装 Windows 或 macOS 版 MediaDock，顶部标签栏切换到 X (Twitter) 工作台，软件会自动检测本地代理。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "粘贴推文链接或打开博主主页分页",
+          "text": "输入单条推文链接（支持 x.com / twitter.com / t.co），或进入博主主页按「媒体 / 原创帖子 / 转推 / 喜欢 / 书签」分页浏览。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "点击「导出 MD 图文包」生成本地归档",
+          "text": "选择导出目标目录，MediaDock 会自动保存包含元数据头的 .md 文件并将全部高清原图下载至相对子目录，离线打开 Obsidian / Typora 永不图裂。"
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='0.52' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z' fill='%23fff'/%3E%3Cpath d='M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38' fill='none' stroke='%23fff' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fbfbfd; --bg-alt: #f5f5f7; --surface: #ffffff;
+      --text: #1d1d1f; --text-secondary: #515154; --text-muted: #86868b;
+      --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+      --blue: #0071e3; --blue-hover: #0077ed; --blue-soft: rgba(0,113,227,0.1);
+      --green: #248a3d; --green-soft: rgba(52,199,89,0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    .nav { position: sticky; top: 0; z-index: 50; height: 56px; background: rgba(251,251,253,0.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 960px; margin: 0 auto; height: 100%; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #6366f1 100%); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; font-size: 13.5px; font-weight: 500; padding: 8px 18px; text-decoration: none; transition: all 0.18s; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .article { max-width: 840px; margin: 0 auto; padding: 48px 24px 72px; }
+    .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .tag { display: inline-flex; padding: 4px 12px; border-radius: 99px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.1); margin: 12px 0 32px; display: block; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 14px; }
+    ul, ol { margin: 10px 0 18px 22px; color: var(--text-secondary); font-size: 15px; }
+    li { margin-bottom: 8px; }
+    .code-box { background: #14171f; color: #e2e8f0; border-radius: 14px; padding: 18px 20px; font-family: var(--font-mono); font-size: 13px; line-height: 1.65; overflow-x: auto; margin: 16px 0 22px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 26px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; margin-bottom: 0; }
+    .cta-box { margin-top: 40px; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, rgba(0,113,227,0.08), rgba(6,182,212,0.08)); border: 1px solid rgba(0,113,227,0.2); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .related { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .related-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--text); transition: border-color 0.16s; }
+    .related-card:hover { border-color: var(--blue); }
+    .related-card strong { font-size: 15px; display: block; margin-bottom: 4px; }
+    .related-card span { font-size: 13px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+    footer a { color: var(--blue); text-decoration: none; }
+    @media (max-width: 720px) { .card-grid, .related-links { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+            <path d="M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z" fill="currentColor"/>
+            <path d="M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        MediaDock（媒体坞）
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#showcase">实景预览</a>
+        <a href="../index.html#guides">使用教程</a>
+        <a href="../index.html#pricing">免费与 Pro</a>
+        <a href="../index.html#download">下载安装</a>
+      </nav>
+      <a href="../index.html#download" class="btn btn-primary">免费下载</a>
+    </div>
+  </header>
+
+  <main class="article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">MediaDock 首页</a>
+      <span>/</span>
+      <a href="../index.html#guides">实用教程</a>
+      <span>/</span>
+      <span>X 推文导出 Markdown 离线图文包</span>
+    </nav>
+
+    <span class="tag">X (Twitter) 知识库归档教程 · Windows &amp; macOS</span>
+    <h1>X (Twitter) 推文与图文一键导出 Markdown (.md) 并离线保存原图（适配 Obsidian / Typora）</h1>
+    <div class="meta">更新日期：2026-12-08 · 适用版本：MediaDock v2.8.2+ · 支持 Windows 10/11 &amp; macOS 12+</div>
+
+    <p>在 X (Twitter) 上收藏的设计教程、技术长文与高质量图文笔记，一旦原帖删除或网络图片链接过期，普通浏览器剪藏往往只剩空链接。<strong>MediaDock（媒体坞）</strong> 原生内置 <strong>Markdown 离线图文导出引擎</strong>，在导出标准 <code>.md</code> 笔记的同时，自动把推文中的全部高清原图下载到本地相对子目录，拖进 Obsidian、Typora 或 Notion 即可永久离线阅读。</p>
+
+    <img class="hero-img" src="../assets/showcase-x-markdown.png" alt="MediaDock X (Twitter) 推文解析与 Markdown 图文归档界面预览" />
+
+    <h2>一、为什么选择本地 Markdown 图文包？</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>1. 自动本地化原图，彻底告别图裂</h3>
+        <p>导出时自动拉取 <code>orig</code> 最高清原图并保存至相对路径 <code>./images/</code>，Markdown 中自动写入本地相对引用，断网环境也能清晰浏览。</p>
+      </div>
+      <div class="card">
+        <h3>2. 标准 YAML Frontmatter，直接入库 Obsidian</h3>
+        <p>头部自动写入标题、作者名、Handle、发布时间、原推文链接与图片数量，开箱即适配 Obsidian Properties、Dataview 与 Typora 大纲。</p>
+      </div>
+    </div>
+
+    <h2>二、3 步完成单条与批量图文归档</h2>
+    <ol>
+      <li><strong>切换至 X (Twitter) 工作台</strong>：打开 MediaDock，在顶部标签栏点击「X (Twitter)」。公开推文默认<strong>免登录即可解析</strong>；如需访问博主主页「原创帖子 / 转推」或本人的「我的喜欢 / 书签」，可在页面内置窗口登录，凭证仅经 Windows DPAPI / macOS Keychain 加密保存在本机。</li>
+      <li><strong>解析推文或筛选博主主页</strong>：粘贴 <code>x.com</code> / <code>twitter.com</code> / <code>t.co</code> 链接（支持纯文字、多图图文与视频帖），或在博主主页分页顶部使用类型筛选（全部 / 视频 / 原图 / 纯文字）快速定位干货长文。</li>
+      <li><strong>一键导出 Markdown 图文包</strong>：点击推文卡片上的「导出 MD 图文包（含原图）」即可生成本地归档；在批量解析或博主主页多选后，还可点击「导出已选为 MD 图文合集」生成带目录索引的整合文档。</li>
+    </ol>
+
+    <h2>三、导出的 Markdown 文档示例</h2>
+    <div class="code-box">---
+title: "跨平台桌面端设计系统规范"
+author: "Alex Design"
+handle: "@alexdesign"
+published_at: "2026-12-08 09:30"
+source_url: "https://x.com/alexdesign/status/..."
+photos: 3
+exported_by: "MediaDock"
+---
+
+# Alex Design (@alexdesign)
+&gt; 发布时间：2026-12-08 09:30 · 原推文链接
+
+整理了一套跨平台桌面端设计系统规范，所有高清原图均已离线保存至本地目录：
+
+![图片 1](./alexdesign_images/img1.jpg)
+![图片 2](./alexdesign_images/img2.jpg)
+![图片 3](./alexdesign_images/img3.jpg)</div>
+
+    <h2>四、免费版与 Pro 权益说明</h2>
+    <ul>
+      <li><strong>永久免费</strong>：单条推文解析、全部高清原图下载、单条推文导出本地 <code>.md</code> 图文包、以及博主主页（媒体 / 原创帖子 / 转推 / 喜欢 / 书签）全部分页浏览均<strong>永久免费不扣次数</strong>。</li>
+      <li><strong>Pro 增值权益</strong>：支持一次最多 30 条链接批量解析、多选一键合并导出 Markdown 图文合集，以及 1080p 最高清视频批量下载与定时「订阅追踪」自动归档。</li>
+    </ul>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:18px;display:block;margin-bottom:4px;">立即体验 MediaDock（媒体坞）桌面工作台</strong>
+        <span style="font-size:14px;color:var(--text-secondary);">支持 Windows 10/11 与 macOS (Apple Silicon / Intel)，常规解析与单条 MD 导出永久免费。</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../index.html#download" class="btn btn-primary">免费下载最新版</a>
+        <a href="https://github.com/Leemuss/MediaDock/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Releases</a>
+      </div>
+    </div>
+
+    <section class="related">
+      <h2 style="margin-top:0;font-size:19px;">继续阅读其他使用指南</h2>
+      <div class="related-links">
+        <a class="related-card" href="./youtube-bilingual-subtitles.html">
+          <strong>YouTube 官方多语言与中英双语 SRT 字幕提取教程 →</strong>
+          <span>0 AI 成本、官方时间轴精准对齐，内置无损 fMP4 原画封装。</span>
+        </a>
+        <a class="related-card" href="./telegram-group-archive.html">
+          <strong>Telegram 群组与频道相册 1~12 线程高速归档教程 →</strong>
+          <span>MTProto 多线程分片加速、整组相册打包与跨平台订阅自动追踪。</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MediaDock（媒体坞） · <a href="../index.html">返回官网首页</a> · <a href="https://github.com/Leemuss/MediaDock" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Leemuss/MediaDock/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">免责声明</a></p>
+    <p style="margin-top:6px;">仅限个人对已拥有合法访问权限的内容进行学习研究与本地离线归档，请尊重创作者版权与平台条款。</p>
+  </footer>
+</body>
+</html>

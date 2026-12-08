@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram 群组与频道相册 1~12 线程高速下载与离线归档教程 — MediaDock 媒体坞</title>
+  <meta name="description" content="详细教程：如何在 Windows / macOS 上使用 MediaDock（媒体坞）通过 MTProto 1~12 线程并行分片高速下载 Telegram 群组大文件与整组相册，并结合自定义命名模板与 X/YouTube 订阅追踪打造跨平台个人离线媒体库。" />
+  <meta name="keywords" content="Telegram高速下载,Telegram多线程下载器,Telegram群组批量下载,Telegram相册打包下载,TG大文件下载加速,博主订阅自动归档,MediaDock,媒体坞" />
+  <link rel="canonical" href="https://mediadock.leemus.top/guides/telegram-group-archive.html" />
+  <meta property="og:title" content="Telegram 群组与频道相册 1~12 线程高速归档教程 — MediaDock" />
+  <meta property="og:description" content="独立 MTProto 并发连接池、512KB 多线程分片加速、整组相册打包，以及跨平台博主定时自动追踪归档。" />
+  <meta property="og:image" content="https://mediadock.leemus.top/assets/showcase-subscriptions.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mediadock.leemus.top/guides/telegram-group-archive.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "如何使用 1~12 线程高速归档 Telegram 群组大文件与整组相册",
+      "description": "使用 MediaDock（媒体坞）通过独立 MTProto 并发连接池下载 Telegram 群组与频道个人有权访问的视频、相册与压缩包，并自动按群组分类归档。",
+      "image": "https://mediadock.leemus.top/assets/showcase-subscriptions.png",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "自动检测代理并登录 Telegram 账号",
+          "text": "打开 MediaDock，系统会自动识别本机 Clash / v2rayN / Surge 代理；使用手机号或官方二维码登录，会话凭据经本机系统密钥链加密保存。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "可视化筛选群组媒体与整组相册",
+          "text": "在「媒体工作台 → Telegram」选中目标群组或频道，按视频、图片、文件类型筛选，勾选单条或整组相册批量加入下载队列。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "调节 1~12 线程分片加速与自动建目录",
+          "text": "在「偏好设置」中自定义单文件并发线程数（默认 6 线程，最高 12 线程）并开启「按群组/频道名称自动创建子文件夹」，实现有序离线归档。"
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='0.52' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z' fill='%23fff'/%3E%3Cpath d='M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38' fill='none' stroke='%23fff' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fbfbfd; --bg-alt: #f5f5f7; --surface: #ffffff;
+      --text: #1d1d1f; --text-secondary: #515154; --text-muted: #86868b;
+      --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+      --blue: #0071e3; --blue-hover: #0077ed; --blue-soft: rgba(0,113,227,0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    .nav { position: sticky; top: 0; z-index: 50; height: 56px; background: rgba(251,251,253,0.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 960px; margin: 0 auto; height: 100%; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #6366f1 100%); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; font-size: 13.5px; font-weight: 500; padding: 8px 18px; text-decoration: none; transition: all 0.18s; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .article { max-width: 840px; margin: 0 auto; padding: 48px 24px 72px; }
+    .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .tag { display: inline-flex; padding: 4px 12px; border-radius: 99px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.1); margin: 12px 0 32px; display: block; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 14px; }
+    ul, ol { margin: 10px 0 18px 22px; color: var(--text-secondary); font-size: 15px; }
+    li { margin-bottom: 8px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 26px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; margin-bottom: 0; }
+    .cta-box { margin-top: 40px; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, rgba(0,113,227,0.08), rgba(6,182,212,0.08)); border: 1px solid rgba(0,113,227,0.2); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .related { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .related-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--text); transition: border-color 0.16s; }
+    .related-card:hover { border-color: var(--blue); }
+    .related-card strong { font-size: 15px; display: block; margin-bottom: 4px; }
+    .related-card span { font-size: 13px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+    footer a { color: var(--blue); text-decoration: none; }
+    @media (max-width: 720px) { .card-grid, .related-links { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+            <path d="M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z" fill="currentColor"/>
+            <path d="M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        MediaDock（媒体坞）
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#showcase">实景预览</a>
+        <a href="../index.html#guides">使用教程</a>
+        <a href="../index.html#pricing">免费与 Pro</a>
+        <a href="../index.html#download">下载安装</a>
+      </nav>
+      <a href="../index.html#download" class="btn btn-primary">免费下载</a>
+    </div>
+  </header>
+
+  <main class="article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">MediaDock 首页</a>
+      <span>/</span>
+      <a href="../index.html#guides">实用教程</a>
+      <span>/</span>
+      <span>Telegram 群组高速归档与订阅追踪</span>
+    </nav>
+
+    <span class="tag">Telegram 高速归档 &amp; 跨平台自动追踪教程</span>
+    <h1>Telegram 群组与频道相册 1~12 线程高速下载与离线归档教程（Windows &amp; macOS）</h1>
+    <div class="meta">更新日期：2026-12-08 · 适用版本：MediaDock v2.8.2+ · 支持 Windows 10/11 &amp; macOS 12+</div>
+
+    <p>整理学习群组、设计素材频道或团队资料库时，Telegram 原生客户端单连接下载大型视频和压缩包往往非常缓慢，整组相册（Media Group）也难以批量归类。<strong>MediaDock（媒体坞）</strong> 采用独立 MTProto 并发分片下载引擎，并将 Telegram、X (Twitter) 与 YouTube 统一收口到一套跨平台高速下载与订阅归档工作台中。</p>
+
+    <img class="hero-img" src="../assets/showcase-subscriptions.png" alt="MediaDock 跨平台博主订阅追踪与 Telegram 12 线程统一高速下载队列预览" />
+
+    <h2>一、Telegram 多线程加速与群组管理亮点</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>1~12 线程 512KB 并行分片拉取</h3>
+        <p>在「偏好设置」中灵活调整单文件并发线程数（默认 6 线程，高速代理节点可拉升至 8~12 线程），充分跑满代理出口带宽。</p>
+      </div>
+      <div class="card">
+        <h3>整组相册打包与自动按群建目录</h3>
+        <p>选中多图或多视频合集自动打包整组相册，开启「按群组/频道名称自动创建子文件夹」后下载即归位，告别下载目录杂乱无章。</p>
+      </div>
+    </div>
+
+    <h2>二、跨平台自定义命名与博主定时自动追踪</h2>
+    <ol>
+      <li><strong>统一命名规范</strong>：在「偏好设置 → 跨平台自定义归档命名模板」中设置 <code>{date}_{author}_{title}_{quality}</code>，X 与 YouTube 下载文件自动按日期、博主与画质规范命名，自动过滤 Windows / macOS 非法路径字符。</li>
+      <li><strong>博主定时自动追踪</strong>：在左侧「订阅追踪」页面添加您常关注的 X 博主或 YouTube 频道。首次添加会自动建立历史基线，后续轮询仅精准捕获新发布作品并自动入队归档（免费版支持追踪 2 个并手动一键检查，Pro 支持无限数量与后台定时静默归档）。</li>
+      <li><strong>隐私与安全保障</strong>：Telegram 会话、X 登录态与 YouTube 本地 Cookie 均经 <strong>Windows DPAPI / macOS Keychain</strong> 加密保存于您的个人设备，绝不向任何服务器上传。</li>
+    </ol>
+
+    <h2>三、推荐参数与防限流建议</h2>
+    <ul>
+      <li><strong>单文件线程数</strong>：日常推荐 <code>6</code> 线程，大文件（500MB+）配合高速节点可设为 <code>8~12</code> 线程。</li>
+      <li><strong>同时下载任务数</strong>：建议保持在 <code>2~3</code> 个并发，避免短时间内触发 Telegram 官方 <code>FloodWait</code> 限流等待。</li>
+      <li><strong>免费与 Pro 说明</strong>：Telegram 普通公开与私密群组下载、整组相册打包、即时群聊与大文件上传<strong>永久免费不限次</strong>；已加入的内容保护频道个人离线原画归档支持按次卡（¥0.9 起）或包期卡解锁。</li>
+    </ul>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:18px;display:block;margin-bottom:4px;">搭建你的跨平台高速离线媒体库</strong>
+        <span style="font-size:14px;color:var(--text-secondary);">Telegram + X (Twitter) + YouTube 三合一桌面工作台，原生支持浅色/深色外观。</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../index.html#download" class="btn btn-primary">免费下载最新版</a>
+        <a href="https://github.com/Leemuss/MediaDock/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Releases</a>
+      </div>
+    </div>
+
+    <section class="related">
+      <h2 style="margin-top:0;font-size:19px;">继续阅读其他使用指南</h2>
+      <div class="related-links">
+        <a class="related-card" href="./x-to-markdown.html">
+          <strong>X (Twitter) 推文与图文一键导出 Markdown 离线包教程 →</strong>
+          <span>标准 Frontmatter + 本地高清原图，适配 Obsidian / Typora。</span>
+        </a>
+        <a class="related-card" href="./youtube-bilingual-subtitles.html">
+          <strong>YouTube 官方多语言与中英双语 SRT 字幕提取教程 →</strong>
+          <span>0 AI 成本、官方时间轴精准对齐，内置无损 fMP4 原画封装。</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MediaDock（媒体坞） · <a href="../index.html">返回官网首页</a> · <a href="https://github.com/Leemuss/MediaDock" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Leemuss/MediaDock/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">免责声明</a></p>
+    <p style="margin-top:6px;">仅限个人对已拥有合法访问权限的群组与频道内容进行学习研究与离线备份，请合理控制并发频次并遵守平台规则。</p>
+  </footer>
+</body>
+</html>

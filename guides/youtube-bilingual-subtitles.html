@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube 官方多语言与中英双语 SRT 字幕提取教程（0 AI 成本、免外置 FFmpeg） — MediaDock 媒体坞</title>
+  <meta name="description" content="详细教程：使用 MediaDock（媒体坞）零 AI 费用提取 YouTube 视频官方多语言字幕（原文 .txt 免费，时间轴 .srt 与中英双语对照 .srt 享 Pro），同时支持 4K/1080p/720p 原画内置无损封装与频道分页下载。" />
+  <meta name="keywords" content="YouTube双语字幕下载,YouTube提取SRT字幕,YouTube中英字幕合并,YouTube视频下载器,YouTube频道批量下载,免FFmpeg封装,MediaDock,媒体坞" />
+  <link rel="canonical" href="https://mediadock.leemus.top/guides/youtube-bilingual-subtitles.html" />
+  <meta property="og:title" content="YouTube 官方多语言与中英双语 SRT 字幕提取教程 — MediaDock" />
+  <meta property="og:description" content="0 AI 成本直接提取官方时间轴字幕，一键合成中英双语对照 .srt，内置无损 fMP4 封装免外置 FFmpeg。" />
+  <meta property="og:image" content="https://mediadock.leemus.top/assets/showcase-youtube-subtitles.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mediadock.leemus.top/guides/youtube-bilingual-subtitles.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "如何零 AI 成本提取 YouTube 视频官方多语言与中英双语 SRT 字幕",
+      "description": "使用 MediaDock（媒体坞）解析 YouTube 视频链接，直接读取官方时间轴轨道并导出纯文本 .txt、单语 .srt 或中英双语对照 .srt 字幕。",
+      "image": "https://mediadock.leemus.top/assets/showcase-youtube-subtitles.png",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "粘贴 YouTube 视频或频道链接",
+          "text": "打开 MediaDock 并切换到 YouTube 工作台，粘贴 watch?v= / youtu.be / Shorts 链接，或输入 @频道主页浏览分页视频。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "选择目标语言与字幕导出格式",
+          "text": "在解析结果卡片的「官方字幕提取」区域选择原文语言与对照翻译语言（如英文 + 简体中文），支持原文 .txt（免费）、时间轴 .srt 或中英双语 .srt。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "同步下载无损原画视频（可选）",
+          "text": "支持 720p / 360p / 纯音频 M4A 永久免费下载，以及 1080p / 2K / 4K 内置无损音视频封装（无需额外配置 FFmpeg）。"
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='0.52' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z' fill='%23fff'/%3E%3Cpath d='M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38' fill='none' stroke='%23fff' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fbfbfd; --bg-alt: #f5f5f7; --surface: #ffffff;
+      --text: #1d1d1f; --text-secondary: #515154; --text-muted: #86868b;
+      --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+      --blue: #0071e3; --blue-hover: #0077ed; --blue-soft: rgba(0,113,227,0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    .nav { position: sticky; top: 0; z-index: 50; height: 56px; background: rgba(251,251,253,0.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 960px; margin: 0 auto; height: 100%; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #6366f1 100%); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; font-size: 13.5px; font-weight: 500; padding: 8px 18px; text-decoration: none; transition: all 0.18s; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .article { max-width: 840px; margin: 0 auto; padding: 48px 24px 72px; }
+    .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .tag { display: inline-flex; padding: 4px 12px; border-radius: 99px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.1); margin: 12px 0 32px; display: block; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 12px; }
+    p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 14px; }
+    ul, ol { margin: 10px 0 18px 22px; color: var(--text-secondary); font-size: 15px; }
+    li { margin-bottom: 8px; }
+    .code-box { background: #14171f; color: #e2e8f0; border-radius: 14px; padding: 18px 20px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; overflow-x: auto; margin: 16px 0 22px; }
+    .tip-box { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; font-size: 14px; color: var(--text-secondary); margin: 20px 0; }
+    .cta-box { margin-top: 40px; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, rgba(0,113,227,0.08), rgba(6,182,212,0.08)); border: 1px solid rgba(0,113,227,0.2); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .related { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .related-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--text); transition: border-color 0.16s; }
+    .related-card:hover { border-color: var(--blue); }
+    .related-card strong { font-size: 15px; display: block; margin-bottom: 4px; }
+    .related-card span { font-size: 13px; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+    footer a { color: var(--blue); text-decoration: none; }
+    @media (max-width: 720px) { .related-links { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+            <path d="M25 16.5C25 14.9 26.8 13.9 28.1 14.7L43.2 23.7C44.5 24.5 44.5 26.5 43.2 27.3L28.1 36.3C26.8 37.1 25 36.1 25 34.5V16.5Z" fill="currentColor"/>
+            <path d="M15.5 38V43.5C15.5 46.8 18.2 49.5 21.5 49.5H42.5C45.8 49.5 48.5 46.8 48.5 43.5V38" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        MediaDock（媒体坞）
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#showcase">实景预览</a>
+        <a href="../index.html#guides">使用教程</a>
+        <a href="../index.html#pricing">免费与 Pro</a>
+        <a href="../index.html#download">下载安装</a>
+      </nav>
+      <a href="../index.html#download" class="btn btn-primary">免费下载</a>
+    </div>
+  </header>
+
+  <main class="article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">MediaDock 首页</a>
+      <span>/</span>
+      <a href="../index.html#guides">实用教程</a>
+      <span>/</span>
+      <span>YouTube 双语字幕提取教程</span>
+    </nav>
+
+    <span class="tag">YouTube 学习与字幕归档教程 · 零 AI 费用</span>
+    <h1>YouTube 官方多语言与中英双语 SRT 字幕提取教程（0 AI 成本、时间轴精准对齐）</h1>
+    <div class="meta">更新日期：2026-12-08 · 适用版本：MediaDock v2.8.2+ · 支持 Windows 10/11 &amp; macOS 12+</div>
+
+    <p>学习海外公开课、科普频道与技术演讲时，外挂一套精准的中英双语 <code>.srt</code> 字幕或导出完整文本稿做笔记，能极大提升吸收效率。相比按分钟计费的语音转写 AI 工具，<strong>MediaDock（媒体坞）</strong> 直接读取 YouTube 官方多语言字幕轨道，实现 <strong>0 额外 AI 费用</strong> 一键生成精准时间轴双语字幕，并同步提供开箱即用的无损音视频封装下载。</p>
+
+    <img class="hero-img" src="../assets/showcase-youtube-subtitles.png" alt="MediaDock YouTube 4K/1080p 原画封装与官方中英双语 SRT 字幕提取预览" />
+
+    <h2>一、核心优势一览</h2>
+    <ul>
+      <li><strong>0 AI 成本官方字幕轨道</strong>：直接提取视频内置的多语言人工字幕与官方自动翻译轨道，精准保留毫秒级时间轴。</li>
+      <li><strong>中英双语智能时间轴合并</strong>：自动按时间重叠度对齐外语原文与中文译文，输出标准 <code>.srt</code>，PotPlayer、IINA、VLC、剪映与 Premiere 均原生识别。</li>
+      <li><strong>免外置 FFmpeg 无损封装</strong>：下载 1080p / 2K / 4K 原画视频时内置纯 JavaScript fMP4 无损封装器，无需配置命令行环境变量。</li>
+      <li><strong>频道分页浏览与批量筛选</strong>：输入任意 <code>@频道</code> 主页链接，按「视频 / 短视频 Shorts / 直播回放」分页浏览，支持单选、多选与一键全选。</li>
+    </ul>
+
+    <h2>二、中英双语 .srt 输出格式示例</h2>
+    <div class="code-box">1
+00:00:18,640 --&gt; 00:00:22,120
+For decades, sailors reported walls of water rising out of calm seas.
+几十年来，水手们不断报告在平静海面上突然升起的水墙。
+
+2
+00:00:22,300 --&gt; 00:00:26,450
+Scientists dismissed them as myths—until one hit an oil platform.
+科学家一度将其视作传说——直到巨浪真实击中了一座石油平台。</div>
+
+    <h2>三、免费与 Pro 权益划分</h2>
+    <ul>
+      <li><strong>永久免费</strong>：单条解析、最多 30 条批量解析、频道分页浏览、单条 <strong>720p / 480p / 360p / 纯音频 M4A</strong> 下载，以及官方<strong>原文纯文本 .txt 字幕导出</strong>全部永久免费不扣次数。</li>
+      <li><strong>Pro 增值权益</strong>：解锁 <strong>1080p / 2K / 4K</strong> 超清无损封装、多选与一键全选批量下载、<strong>时间轴单语 .srt 与中英双语对照 .srt</strong> 一键提取，以及频道定时「订阅追踪」自动归档。</li>
+    </ul>
+
+    <div class="tip-box">
+      <strong>💡 网络与免登录说明：</strong>MediaDock 默认内置 <code>visitorData</code> 访客会话刷新与多通道自动调度（<code>ANDROID_VR</code> / <code>ANDROID</code> / <code>IOS</code>），大多数视频免登录即可直接解析与提取字幕。如因部分代理 IP 触发 YouTube 服务端校验，可优先切换干净节点，或无需安装任何浏览器扩展，通过「从剪贴板一键识别 Copy as cURL / cookies.txt」将本机登录态加密保存于系统密钥链（绝不上传服务器）。
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:18px;display:block;margin-bottom:4px;">开始免费提取 YouTube 字幕与学习视频</strong>
+        <span style="font-size:14px;color:var(--text-secondary);">无需配置 Python 或 FFmpeg，双击安装即用，支持 Windows &amp; macOS。</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../index.html#download" class="btn btn-primary">免费下载最新版</a>
+        <a href="https://github.com/Leemuss/MediaDock/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Releases</a>
+      </div>
+    </div>
+
+    <section class="related">
+      <h2 style="margin-top:0;font-size:19px;">继续阅读其他使用指南</h2>
+      <div class="related-links">
+        <a class="related-card" href="./x-to-markdown.html">
+          <strong>X (Twitter) 推文与图文一键导出 Markdown 离线包教程 →</strong>
+          <span>标准 Frontmatter + 本地高清原图，适配 Obsidian / Typora。</span>
+        </a>
+        <a class="related-card" href="./telegram-group-archive.html">
+          <strong>Telegram 群组与频道相册 1~12 线程高速归档教程 →</strong>
+          <span>MTProto 分片加速、整组相册打包与跨平台订阅自动追踪。</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MediaDock（媒体坞） · <a href="../index.html">返回官网首页</a> · <a href="https://github.com/Leemuss/MediaDock" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Leemuss/MediaDock/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">免责声明</a></p>
+    <p style="margin-top:6px;">仅限个人对已拥有合法访问权限的公开或授权内容进行学习研究与本地备份，绝不涉及付费墙或 DRM 绕过。</p>
+  </footer>
+</body>
+</html>

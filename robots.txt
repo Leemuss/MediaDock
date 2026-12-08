@@ -1,4 +1,13 @@
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://leemuss.github.io/MediaDock/sitemap.xml
+Sitemap: https://mediadock.leemus.top/sitemap.xml
