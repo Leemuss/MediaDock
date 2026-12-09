@@ -11,7 +11,7 @@
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-1d1d1f?style=for-the-badge)](https://mediadock.leemus.top/)
 [![Official Website](https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-mediadock.leemus.top-06b6d4?style=for-the-badge)](https://mediadock.leemus.top/)
 
-[立即下载 v2.8.3](#-下载与安装) · [官方网站](https://mediadock.leemus.top/) · [界面实景预览](#-桌面端界面实景预览) · [实用教程](#-使用指南与教程) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [官方社区与反馈](#-官方社区与反馈通道) · [免责声明](#-免责声明与风险规避说明) · [English Overview](#-english-overview)
+[立即下载 v2.8.4](#-下载与安装) · [官方网站](https://mediadock.leemus.top/) · [界面实景预览](#-桌面端界面实景预览) · [实用教程](#-使用指南与教程) · [免费与 Pro 套餐](#-免费版与-pro-权益对比) · [官方社区与反馈](#-官方社区与反馈通道) · [免责声明](#-免责声明与风险规避说明) · [English Overview](#-english-overview)
 
 </div>
 
@@ -51,9 +51,9 @@
 
 ## 📖 使用指南与教程
 
-- 📝 [X (Twitter) 推文与图文一键导出 Markdown (.md) 离线原图教程（Obsidian / Typora）](https://mediadock.leemus.top/guides/x-to-markdown.html)
-- 🎬 [YouTube 官方多语言与中英双语 SRT 字幕提取教程（0 AI 成本、免外置 FFmpeg）](https://mediadock.leemus.top/guides/youtube-bilingual-subtitles.html)
-- ⚡ [Telegram 群组与频道相册 1~12 线程高速下载与跨平台自动归档教程](https://mediadock.leemus.top/guides/telegram-group-archive.html)
+- 📝 [X (Twitter) 推文与图文一键导出 Markdown (.md) 离线原图教程（Obsidian / Typora）](https://mediadock.leemus.top/guides/x-to-markdown)
+- 🎬 [YouTube 官方多语言与中英双语 SRT 字幕提取教程（0 AI 成本、免外置 FFmpeg）](https://mediadock.leemus.top/guides/youtube-bilingual-subtitles)
+- ⚡ [Telegram 群组与频道相册 1~12 线程高速下载与跨平台自动归档教程](https://mediadock.leemus.top/guides/telegram-group-archive)
 
 ---
 
@@ -61,12 +61,12 @@
 
 所有正式安装包均托管于 [GitHub Releases](https://github.com/Leemuss/MediaDock/releases/latest)，绿色无捆绑，内置自动检查更新：
 
-| 操作系统 | 版本架构 | 安装包下载（最新 `v2.8.3`） | 说明 |
+| 操作系统 | 版本架构 | 安装包下载（最新 `v2.8.4`） | 说明 |
 |---|---|---|---|
-| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.8.3.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.8.3/MediaDock-Setup-2.8.3.exe) | 标准安装向导，自动创建桌面快捷方式 |
-| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.8.3.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.8.3/MediaDock-Portable-2.8.3.exe) | 绿色免安装单文件，双击即用 |
-| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.8.3-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.3/MediaDock-2.8.3-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
-| **macOS 12+** | Intel (x64) | [MediaDock-2.8.3-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.3/MediaDock-2.8.3-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
+| **Windows 10 / 11** | x64 安装版（推荐） | [MediaDock-Setup-2.8.4.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.8.4/MediaDock-Setup-2.8.4.exe) | 标准安装向导，自动创建桌面快捷方式 |
+| **Windows 10 / 11** | x64 便携版 | [MediaDock-Portable-2.8.4.exe](https://github.com/Leemuss/MediaDock/releases/download/v2.8.4/MediaDock-Portable-2.8.4.exe) | 绿色免安装单文件，双击即用 |
+| **macOS 12+** | Apple Silicon (M1/M2/M3/M4) | [MediaDock-2.8.4-mac-arm64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.4/MediaDock-2.8.4-mac-arm64.dmg) | 原生 ARM64 架构，支持毛玻璃外观 |
+| **macOS 12+** | Intel (x64) | [MediaDock-2.8.4-mac-x64.dmg](https://github.com/Leemuss/MediaDock/releases/download/v2.8.4/MediaDock-2.8.4-mac-x64.dmg) | 适用于 Intel 芯片 Mac 机型 |
 
 > 💡 也可访问官方网站 [mediadock.leemus.top](https://mediadock.leemus.top/)（备用镜像：[leemuss.github.io/MediaDock](https://leemuss.github.io/MediaDock/)）或 [全部历史版本 Releases](https://github.com/Leemuss/MediaDock/releases) 获取最新安装包。
 
